@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Đuổi Hình Bắt Chữ - Đăng nhập Admin & Quản lý</title>
+<style>
+  :root {
+    --bg-color: #071224;
+    --primary-color: #0b6fbf;
+    --accent-color: #ffd166;
+    --text-color: #e6eef8;
+    --input-bg: #0f172a;
+    --btn-bg: #ffd166;
+    --btn-text: #102a43;
+    --error-color: #ef4444;
+    --success-bg: #10b98122;
+    --warn-bg: #facd1522;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0; padding: 0;
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .container {
+    max-width: 480px;
+    width: 100%;
+    background: var(--input-bg);
+    border-radius: 12px;
+    padding: 24px 32px;
+    box-shadow: 0 0 16px rgba(0,0,0,0.7);
+  }
+
+  h1 {
+    margin-top: 0;
+    font-size: 24px;
+    text-align: center;
+    color: var(--accent-color);
+    user-select: none;
+  }
+
+  h2 {
+    font-size: 20px;
+    margin-bottom: 12px;
+    color: var(--accent-color);
+    border-bottom: 1px solid var(--accent-color);
+    padding-bottom: 6px;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  input[type="text"], input[type="password"] {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: none;
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-size: 16px;
+    transition: background 0.3s;
+  }
+  input[type="text"]:focus, input[type="password"]:focus {
+    background: var(--primary-color);
+    outline: none;
+    color: white;
+  }
+
+  button {
+    margin-top: 16px;
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    font-weight: 700;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background 0.3s;
+    user-select: none;
+  }
+  button:hover {
+    background: #e6b03a;
+  }
+
+  #result {
+    margin-top: 24px;
+    background: #0f172a;
+    padding: 16px;
+    border-radius: 12px;
+    min-height: 60px;
+    font-size: 18px;
+    user-select: text;
+  }
+
+  #result div {
+    margin-bottom: 8px;
+  }
+
+  #result .error {
+    color: var(--error-color);
+    font-weight: 700;
+  }
+
+  #idList {
+    margin-top: 24px;
+    background: #0f172a;
+    border-radius: 12px;
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 12px 16px;
+  }
+  #idList h3 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    color: var(--accent-color);
+    font-size: 18px;
+    user-select: none;
+  }
+  #idList ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+  }
+  #idList li {
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: #102a4355;
+    margin-bottom: 8px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s;
+  }
+  #idList li:hover {
+    background: var(--primary-color);
+    color: white;
+  }
+
+  /* Login Section */
+  #loginSection {
+    margin-bottom: 32px;
+  }
+
+  #logoutBtn {
+    margin-top: 8px;
+    background: #ef4444;
+    color: white;
+    font-weight: 600;
+  }
+  #logoutBtn:hover {
+    background: #b82e2e;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>🎯 Đuổi Hình Bắt Chữ</h1>
+
+  <section id="loginSection">
+    <h2>🔐 Đăng nhập Admin</h2>
+    <label for="usernameInput">Tài khoản</label>
+    <input type="text" id="usernameInput" placeholder="Nhập tài khoản" autocomplete="off" />
+    <label for="passwordInput">Mật khẩu</label>
+    <input type="password" id="passwordInput" placeholder="Nhập mật khẩu" autocomplete="off" />
+    <button id="loginBtn">Đăng nhập</button>
+  </section>
+
+  <section id="admin-section" style="display:none;">
+    <h2>📥 Admin - Thêm ID và Đáp án</h2>
+    <label for="idInput">ID (ví dụ: 123)</label>
+    <input type="text" id="idInput" placeholder="Nhập ID" autocomplete="off" />
+
+    <label for="answerInput">Đáp án (viết hoa)</label>
+    <input type="text" id="answerInput" placeholder="Nhập đáp án" autocomplete="off" />
+
+    <button id="saveBtn">💾 Lưu</button>
+    <button id="logoutBtn">Đăng xuất</button>
+  </section>
+
+  <section id="search-section" style="margin-top: 32px;">
+    <h2>🔍 Tra cứu theo ID</h2>
+    <label for="searchID">Nhập ID cần tìm</label>
+    <input type="text" id="searchID" placeholder="Nhập ID" autocomplete="off" />
+    <button id="searchBtn">🔎 Tìm</button>
+
+    <div id="result"></div>
+  </section>
+
+  <section id="idList">
+    <h3>📋 Danh sách ID đã lưu</h3>
+    <ul id="listUL"><li>Đang tải...</li></ul>
+  </section>
+</div>
+
+<script>
+  const ADMIN_USERNAME = 'Khoisiucap99';
+  const ADMIN_PASSWORD = 'Khoi209day';
+
+  // Kiểm tra trạng thái đăng nhập (dùng localStorage đơn giản)
+  function isAdminLoggedIn() {
+    return localStorage.getItem('isAdminLoggedIn') === 'true';
+  }
+
+  function setAdminLoggedIn(value) {
+    localStorage.setItem('isAdminLoggedIn', value ? 'true' : 'false');
+  }
+
+  // Lấy dữ liệu ID+đáp án từ localStorage
+  function getData() {
+    const data = localStorage.getItem('orbData');
+    return data ? JSON.parse(data) : [];
+  }
+
+  // Lưu dữ liệu vào localStorage
+  function saveData(data) {
+    localStorage.setItem('orbData', JSON.stringify(data));
+  }
+
+  // Cập nhật danh sách ID hiển thị
+  function renderIDList() {
+    const listUL = document.getElementById('listUL');
+    const data = getData();
+    if (data.length === 0) {
+      listUL.innerHTML = '<li>Chưa có ID nào được lưu.</li>';
+      return;
+    }
+    listUL.innerHTML = '';
+    data.forEach(item => {
+      const li = document.createElement('li');
+      li.textContent = item.id;
+      li.title = `Đáp án: ${item.answer}`;
+      li.onclick = () => {
+        const resultDiv = document.getElementById('result');
+        resultDiv.innerHTML = `<div><b>ID:</b> ${item.id}</div><div><b>Đáp án:</b> ${item.answer}</div>`;
+        document.getElementById('searchID').value = item.id;
+      };
+      listUL.appendChild(li);
+    });
+  }
+
+  // Thêm mới ID & đáp án
+  function saveNewID() {
+    const id = (document.getElementById('idInput').value || '').trim();
+    const answer = (document.getElementById('answerInput').value || '').trim().toUpperCase();
+
+    if (!id) {
+      alert('Vui lòng nhập ID');
+      return;
+    }
+    if (!answer) {
+      alert('Vui lòng nhập đáp án');
+      return;
+    }
+
+    let data = getData();
+    if (data.find(x => x.id === id)) {
+      alert('ID này đã tồn tại, vui lòng chọn ID khác');
+      return;
+    }
+
+    data.push({ id, answer });
+    saveData(data);
+
+    alert('Lưu thành công!');
+    document.getElementById('idInput').value = '';
+    document.getElementById('answerInput').value = '';
+
+    renderIDList();
+  }
+
+  // Tìm kiếm theo ID
+  function searchByID() {
+    const searchID = (document.getElementById('searchID').value || '').trim();
+    if (!searchID) {
+      alert('Vui lòng nhập ID để tìm kiếm');
+      return;
+    }
+
+    const data = getData();
+    const found = data.find(x => x.id === searchID);
+    const resultDiv = document.getElementById('result');
+    if (found) {
+      resultDiv.innerHTML = `
+        <div><b>ID:</b> ${found.id}</div>
+        <div><b>Đáp án:</b> ${found.answer}</div>
+      `;
+    } else {
+      resultDiv.innerHTML = `<div class="error">Không tìm thấy ID này!</div>`;
+    }
+  }
+
+  // Hiển thị UI theo trạng thái đăng nhập
+  function updateUI() {
+    const loggedIn = isAdminLoggedIn();
+    document.getElementById('loginSection').style.display = loggedIn ? 'none' : 'block';
+    document.getElementById('admin-section').style.display = loggedIn ? 'block' : 'none';
+  }
+
+  // Xử lý đăng nhập
+  document.getElementById('loginBtn').onclick = () => {
+    const username = (document.getElementById('usernameInput').value || '').trim();
+    const password = (document.getElementById('passwordInput').value || '').trim();
+
+    if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
+      setAdminLoggedIn(true);
+      alert('Đăng nhập thành công!');
+      updateUI();
+      renderIDList();
+      // Xóa input đăng nhập
+      document.getElementById('usernameInput').value = '';
+      document.getElementById('passwordInput').value = '';
+    } else {
+      alert('Sai tài khoản hoặc mật khẩu!');
+    }
+  };
+
+  // Đăng xuất
+  document.getElementById('logoutBtn').onclick = () => {
+    setAdminLoggedIn(false);
+    updateUI();
+    document.getElementById('result').innerHTML = '';
+  };
+
+  // Các event còn lại
+  document.getElementById('saveBtn').onclick = saveNewID;
+  document.getElementById('searchBtn').onclick = searchByID;
+
+  // Load khi trang mở
+  window.onload = () => {
+    updateUI();
+    renderIDList();
+  };
+</script>
+
+</body>
+</html>
